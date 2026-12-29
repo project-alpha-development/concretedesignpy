@@ -1,5 +1,13 @@
 # Changelog - concretedesignpy
 
+## Unreleased | December 29, 2026
+
+### Fixed
+- **`frp_shear.py` -- the strength factor now covers all of Vn.** ACI 440.2R-17
+  has phi*Vn = phi*(Vc + Vs + psi_f*Vf); phi was applied to the FRP term only.
+  `shear_conc` and `shear_steel` are nominal strengths, as returned by
+  `beam_shear.py`. `total_capacity`, `ratio` and `overall_pass` change.
+
 ## Unreleased | October 2, 2026
 
 ### Fixed

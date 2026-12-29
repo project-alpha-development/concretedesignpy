@@ -37,8 +37,8 @@ def frp_shear_strengthening(
     dfv : float         Effective depth for shear (mm).
     wrap : str          Wrap type: "U" (U-wrap / 3-sided) or "S" (two-sided).
     shear_demand : float  Factored shear demand (kN).
-    shear_conc : float  Concrete shear contribution (kN).
-    shear_steel : float Steel shear contribution (kN).
+    shear_conc : float  Nominal concrete shear strength Vc (kN), without phi.
+    shear_steel : float Nominal steel shear strength Vs (kN), without phi.
 
     Returns
     -------
@@ -83,8 +83,8 @@ def frp_shear_strengthening(
     phi = 0.75                               # strength reduction factor
     phi_Vnf = phi * psi * Vf                 # kN
 
-    # 10.0 Total shear capacity and utilization
-    total_capacity = phi_Vnf + shear_conc + shear_steel  # kN
+    # 10.0 Total shear capacity phi*(Vc + Vs + psi_f*Vf) and utilization
+    total_capacity = phi * (shear_conc + shear_steel) + phi_Vnf  # kN
     ratio = shear_demand / total_capacity if total_capacity > 0 else 0.0
     spacing = sf - wf                        # mm, clear spacing
 

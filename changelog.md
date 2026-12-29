@@ -7,6 +7,11 @@
   has phi*Vn = phi*(Vc + Vs + psi_f*Vf); phi was applied to the FRP term only.
   `shear_conc` and `shear_steel` are nominal strengths, as returned by
   `beam_shear.py`. `total_capacity`, `ratio` and `overall_pass` change.
+- **`frp_shear.py` -- k2 and psi_f follow the wrap type of ACI 440.2R-17.** k2 is
+  (dfv - Le)/dfv for U-wraps and (dfv - 2*Le)/dfv for two-sided bonding; the two
+  were exchanged. psi_f is 0.85 for both; U-wraps had 0.95.
+- **`frp_shear.py` -- a section without capacity no longer passes.** `ratio` was
+  0 when `total_capacity` was not positive, so `overall_pass` was True.
 
 ## Unreleased | October 2, 2026
 

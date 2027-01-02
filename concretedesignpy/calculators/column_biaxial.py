@@ -376,7 +376,7 @@ def extract_contour_at_pu(biaxial_result, pu_level):
 
     # Mirror to 180-360 for full contour
     mirrored = []
-    for p in reversed(contour):
+    for p in contour:
         if p["theta_deg"] in (0, 180):
             continue
         mirrored.append({
@@ -442,17 +442,16 @@ def check_biaxial_capacity(biaxial_result, pu_demand, mux_demand, muy_demand):
         r1 = math.sqrt(p1["mux"] ** 2 + p1["muy"] ** 2)
         r2 = math.sqrt(p2["mux"] ** 2 + p2["muy"] ** 2)
 
-        # Check if demand_angle is between a1 and a2
-        # Normalize angles
-        da = demand_angle
-        if a2 < a1:
-            a1, a2, r1, r2 = a2, a1, r2, r1
-        if a1 <= da <= a2 and abs(a2 - a1) < math.pi:
-            if abs(a2 - a1) < 1e-8:
+        # Angles from p1 to p2 and from p1 to the demand, the short way
+        # round, so that a segment across +-180 deg is like any other
+        span = math.remainder(a2 - a1, 2 * math.pi)
+        da = math.remainder(demand_angle - a1, 2 * math.pi)
+        if abs(span) < 1e-8:
+            if abs(da) < 1e-8:
                 best_capacity = max(r1, r2)
-            else:
-                t = (da - a1) / (a2 - a1)
-                best_capacity = r1 + t * (r2 - r1)
+                break
+        elif -1e-9 <= da / span <= 1 + 1e-9:
+            best_capacity = r1 + da / span * (r2 - r1)
             break
 
     # Fallback: find closest contour point

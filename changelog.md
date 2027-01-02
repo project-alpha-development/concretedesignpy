@@ -1,5 +1,13 @@
 # Changelog - concretedesignpy
 
+## Unreleased | January 2, 2027
+
+### Fixed
+- **`column_biaxial.py` -- the load contour crossed itself, and the capacity
+  for a negative Mux could come from a neighbouring direction.** The mirrored
+  half of the contour was joined in reverse order, and the segment across
+  180 degrees was skipped. New tests in `tests/test_column_biaxial.py`.
+
 ## Unreleased | October 2, 2026
 
 ### Fixed
